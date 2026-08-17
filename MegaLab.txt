@@ -1,0 +1,60 @@
+# R1
+
+ena
+conf t
+host R1
+line con 0
+exec-timeout 30
+logging synchronous
+do wr
+exit
+
+
+#CSW1,CSW2
+
+enable algorithm-type scrypt secret jeremysitlab
+username cisco algorithm-type scrypt secret ccna
+do sh run | i secret
+line con 0
+exec-timeout 30
+logging synchronous
+do wr
+exit
+
+#DSW-A1-2 | DSW-B1-2
+
+
+enable algorithm-type scrypt secret jeremysitlab
+username cisco algorithm-type scrypt secret ccna
+line con 0
+exec-timeout 30
+logging synchronous
+do wr
+exit
+
+
+!#DSW-A1-2
+
+do sh cdp nei
+int range G1/0/4-5
+channel-group 1 mode desirable
+do sh etherchannel summary
+
+!#DSW-B1-2
+
+do sh cdp nei
+int range G1/0/4-5
+channel-group 1 mode active
+do sh etherchannel summary
+
+
+#ASW-A1-3 | ASW B1-3
+
+enable secret jeremysitlab
+username cisco secret ccna
+do sh run | i secret
+line con 0
+exec-timeout 30
+logging synchronous
+do wr
+exit
